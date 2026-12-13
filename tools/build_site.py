@@ -535,7 +535,11 @@ def main():
 
 def write(out, name, title, data):
     js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    page = TEMPLATE.replace('__PAGETITLE__', html.escape(title)).replace('__DATA__', js)
+    research = data.get('cur') == 'research'
+    template = TEMPLATE if research else re.sub(
+        r'/\* research-only \*/.*?/\* end-research \*/\n', '', TEMPLATE, flags=re.S)
+    template = template.replace('__STEM_HTML__', 'researchStem' if research else 'esc')
+    page = template.replace('__PAGETITLE__', html.escape(title)).replace('__DATA__', js)
     open(os.path.join(out, name), 'w', encoding='utf-8').write(page)
 
 # Page design (HTML, CSS, JS) lives in site_template.html next to this script.
