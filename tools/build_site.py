@@ -329,9 +329,61 @@ def load_notes(folder):
         if not f.endswith('.md'): continue
         body = open(os.path.join(d, f), encoding='utf-8').read()
         if body.startswith('---'): body = body.split('---', 2)[2]
-        html = markdown.markdown(body.strip(), extensions=['tables', 'fenced_code'])
+        body, cards = add_exam_cards(body.strip(), f)
+        html = markdown.markdown(body, extensions=['tables', 'fenced_code'])
+        for k, c in enumerate(cards): html = html.replace(f'<p>NQCARD{k}</p>', c)
         out[f[:-3]] = html.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
     return out
+
+# 考題說法: the full question, options and published answer shown above the analysis (user 2026-12-14 02:29).
+# Notes keep only the reference, written as 「NNN 年社工師第 N 次第 N 題」; the question text comes from exams/papers.
+NQREF = re.compile(r'(\d{3}) 年社工師第 ([12]) 次第 (\d+) 題')
+_NQ = None
+def note_question(y, s, n):
+    global _NQ
+    if _NQ is None:
+        _NQ = {(q['y'], q['cls'], q['n']): q for _, qs in count_papers() for q in qs
+               if q['folder'] == '社會工作研究方法' and q['sec'] == 'mc'}
+    return _NQ.get((int(y), f'社工師第{s}次', int(n)))
+def exam_card(q):
+    import markdown
+    L = q['lines']; oi = next((k for k, l in enumerate(L) if re.match(r'\(A\)', l)), len(L))
+    stem = markdown.markdown(html.escape('\n'.join(L[:oi]).strip(), quote=False), extensions=['tables'])
+    stem = stem.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
+    a = answer_raw(q)
+    ks = [a] if re.fullmatch(r'[A-D]', a) else [a[1]] if re.fullmatch(r'答[A-D]給分', a) else \
+         [x for x in a.split(' ')[0].split('或') if re.fullmatch(r'[A-D]', x)] if '均給分' in a else []
+    opt = {m.group(1): m.group(2).strip() for l in L[oi:] for m in [re.match(r'^\(([A-D])\)\s*(.*)', l)] if m}
+    # stem and correct answer only, no option list (user 2026-12-14 02:33)
+    if ks: ans = '<br>'.join(f'<b>{k}.</b> {html.escape(opt.get(k, ""))}' for k in ks)
+    else: ans = f'<b>{html.escape(a)}</b>' if a else '公布答案未核對'
+    fix = '' if re.fullmatch(r'[A-D]', a) or not a else '<span class="fix">（考選部更正答案）</span>'
+    return (f'<div class="nq"><div class="nqsrc">{q["y"]} 年社工師第 {q["cls"][-2]} 次・第 {q["n"]} 題</div>'
+            f'<div class="nqstem">{stem}</div><div class="nqans"><span class="nqlab">正確答案</span>{ans}{fix}</div></div>')
+NQ_MAX = 2   # at most 2 question cards per 考題說法 block (user 2026-12-14 02:33)
+def add_exam_cards(body, fname):
+    """Put a card for each question cited in a 考題說法 blockquote just above that blockquote."""
+    lines = body.split('\n'); res = []; cards = []; i = 0
+    while i < len(lines):
+        if not lines[i].startswith('>'): res.append(lines[i]); i += 1; continue
+        j = i
+        while j < len(lines) and lines[j].startswith('>'): j += 1
+        group = lines[i:j]
+        if '考題說法' in '\n'.join(group):
+            seen = []
+            for m in NQREF.finditer('\n'.join(group)):
+                if m.groups() not in seen: seen.append(m.groups())
+            found = []
+            for r in seen:
+                q = note_question(*r)
+                if q: found.append(exam_card(q))
+                else: print(f'warning: {fname}: {r[0]} 年社工師第 {r[1]} 次第 {r[2]} 題 not found in exams/papers')
+            if found:
+                cards.append('<div class="nqs">' + ''.join(found[:NQ_MAX]) + '</div>')
+                if res and res[-1].strip(): res.append('')
+                res += [f'NQCARD{len(cards)-1}', '']
+        res += group; i = j
+    return '\n'.join(res), cards
 def attach_notes(items, notes):
     """Give each item its note; a pooled 其他<類別> item gets the notes of its member concepts, each under its name."""
     for it in items:
