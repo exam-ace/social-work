@@ -311,7 +311,7 @@ gtag('config', 'G-WNYNTFESS9');
 <main id="main"><div class="wrap" id="content"></div><footer class="sitefoot" id="sitefoot" hidden></footer></main>
 </div>
 <script>
-const D = {"title":"社工登科","beta":true,"subjects":[{"id":"practice","name":"社工實務與直接服務","has":true},{"id":"policy","name":"社福政策及法規","has":true},{"id":"sw","name":"社會工作概論","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"研究方法","has":true}],"years":[115,114,113,112,111,110,109,108,107,106],"updated":"13-12-2026","kind":"law"};
+const D = {"title":"社工登科","beta":true,"subjects":[{"id":"practice","name":"社工實務與直接服務","has":true},{"id":"policy","name":"社福政策及法規","has":true},{"id":"sw","name":"社會工作概論","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"研究方法","has":true}],"years":[115,114,113,112,111,110,109,108,107,106],"updated":"14-12-2026","kind":"law"};
 const PER_PAGE = 12;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // display only: a space between Chinese and Latin letters in names and aliases (not in exam text, not next to digits; user 2026-12-02 22:38)
@@ -412,7 +412,7 @@ function trendSync(el){   // swipe or tab: mark the tab; the height stays at the
 }
 // 關於 page text: user's draft of 2026-12-07 (更新/排期 on top; 查詢及建議 and 支持本網 left empty for now; 侵權通知 held back until a contact exists)
 const FAQ = [
-  ['社工登科為什麼是免費的？', '沒必要花錢去買課或教材準備考試，現在網路資源那麼豐富，稍微用心整理就可以了。從事社工或社會行政的人已經夠慘，希望此專案能為準助人工作者們在通往慘的路上能少走一點彎路。'],
+  ['社工登科為什麼是免費的？', '準備考試其實不必花大錢買課或教材，網路上的資源已經相當豐富，缺的只是有人花時間整理。從事社工或社會行政的人已經夠辛苦了，希望這個專案能幫準助人工作者們，在這條不輕鬆的路上少走一點彎路。'],
   ['我需要為了準備考試報名補習班課程或購買教材嗎？', '決定投入備考是一件不容易的事，除了花時間更要花費大量金錢。坊間補習班的教材都是以國家考試題目為基礎撰寫，能否上榜最終關鍵都是仰賴考生勤練習考古題。如果你打算花錢在補習上，不妨先完成本網的題目，再決定是否要花這筆錢。不過當你完成本網所有題目時，相信你也不需要補習資源了。'],
   ['只做考古題的幫助程度如何？', '在準備選擇題上，非常有幫助。命題委員製作試卷時，是取用考選部的內部題庫，考選部平均每3年會邀集學者檢討題庫。除了社福法規修正外，社工主要理論及概念只會不斷重複出現，沒有太大差異。雖然申論題練習方式有別於選擇題，不過考生可以從考點在測驗題出現的頻率，判斷出題趨勢及方向。'],
   ['網站多久更新一次？', '遇國家考試期程，待考選部網上開放試題後，一個月內更新本網題庫。網站例行維護、重要政策或社福法規異動，會適時更新。'],
@@ -429,7 +429,7 @@ const DISCLAIMER = '社工登科為個人建置的考試複習資源，與任何
 const LEGALS = [['privacy', '隱私聲明'], ['copyright', '版權聲明'], ['disclaimer', '免責聲明']];   // own pages, linked in the footer (user 2026-12-13 22:28)
 function aboutPage(){   // order (user 2026-12-07): 關於本網 → 常見問題 → 查詢及建議 → 支持本網; 更新／排期 removed and the statements moved to their own pages (2026-12-13 22:28)
   content.innerHTML = `<div class="home">
-  <h2>關於本網</h2><div class="about"><p>社工登科自考選部網站考畢試題查詢平台收錄考試類科包括但不限於社工師、公職社工師與社會行政的題目，亦會收錄其他考試如軍職轉任、司法家事調查官或觀護人等。本題庫所有資料寄存 Github，屬於開源專案，任何人可以直接取得刊登於本網站的所有資料。</p></div>
+  <h2>關於本網</h2><div class="about"><p>社工登科自考選部網站考畢試題查詢平台收錄考試類科包括但不限於社工師、公職社工師與社會行政的題目，亦會收錄其他考試如軍職轉任、司法家事調查官或觀護人等。本網站內容與程式公開託管於 GitHub，任何人都可以檢視。使用本網整理之內容，請參閱版權聲明。</p></div>
   <h2>常見問題</h2><div class="about">${FAQ.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</div>
   <h2>查詢及建議</h2>
   <h2>支持本網</h2></div>`;
