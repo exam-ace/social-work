@@ -2,7 +2,7 @@
 Usage (from the social-work folder):
     python3 tools/build_site.py                 # writes the pages into this repo
     python3 tools/build_site.py --sw <SW vault> # if the vault is not at the default path
-Reads output/概念筆記, output/福利法規/<國際公約|國內法律> and references/exam-papers in the SW vault,
+Reads output/概念筆記, output/福利法規/<國際公約|國內法律> and exams/papers in the SW vault,
 and the exam-paper parser concept.py in <SW>/LLM/scripts.
 Writes index.html (overview) and one page per subject (SUBJECTS below). Data is embedded; no other files.
 Design lives in site_template.html (same folder); never edit the generated HTML by hand.
