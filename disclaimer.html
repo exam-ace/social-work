@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" id="xlTheme" content="#ffffff">
 <title>免責聲明｜社工登科</title>
 <style>
 :root{--bg:#faf9f6;--panel:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e2dc;--accent:#2f6f5e;--accent-soft:#e6f0ec;--tag:#f1efe9;--side:256px;--head:84px;
@@ -960,6 +961,7 @@ function xlApply(){
   const on = XL_ON && XL_WIDE.matches;
   document.body.classList.toggle('office', on);
   $('xlBtn').lastChild.textContent = on ? '一般檢視' : '扮公模式';
+  $('xlTheme').content = on ? '#1e7145' : getComputedStyle(document.body).getPropertyValue('--panel').trim();   // browser bar colour set on every switch; Safari's own sampling missed the 2nd switch (user 2026-12-14 01:00)
   if (on){
     if (!XL_ICON){ XL_ICON = document.createElement('link'); XL_ICON.rel = 'icon';
       XL_ICON.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%231e7145'/%3E%3Cpath d='M3 5.5h10M3 8.5h10M3 11.5h10M6.5 3v10M9.5 3v10' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E";
@@ -993,6 +995,7 @@ new MutationObserver(() => {   // pages set document.title on every render: keep
 new MutationObserver(xlSync).observe(content, {childList:true, subtree:true});
 new ResizeObserver(xlSync).observe(main);
 XL_WIDE.addEventListener('change', xlApply);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', xlApply);   // keep the bar colour in step with light/dark
 $('xlBtn').addEventListener('click', () => xlSet(!XL_ON));
 document.addEventListener('keydown', e => {   // boss key; not while typing (Esc there closes the concept suggestions)
   if (e.key !== 'Escape' || !XL_WIDE.matches || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]'))) return;
