@@ -76,13 +76,46 @@ SUBJECT_INTRO = {   # paragraphs split by a blank line (\n\n); 社工實務 (21:
     'policy':   '本科為核心考科之一，亦為社工師、公職社工師與社會行政重要科目，政策與法規兩類題目都收錄於此，部分考試科目名稱為社會政策及社會立法。政策題圍繞福利國家理論、福利輸送與社會安全制度；法規題占多數，以社會救助法、兒少權法、老人福利法、身權法與家暴法最常見。',
     'sw':       '社會工作概論是社會行政類科的基礎科目，由於社會行政不考直接服務，因此本科在社會行政的考試中會出現不少直接服務工作方法的題目。概論側重於社工發展史、價值與倫理、工作理論，以及兒童及青少年、醫務、心理衛生等實施領域。倫理守則、倫理兩難與私隱議題更是必考。近年來，災難社會工作的題目有增加的趨勢。',
     'hbse':     '本科主要出現在社工師考試，從生命週期的角度理解人的發展。嬰幼兒、兒童、青少年、成年到老年，各階段的發展任務與常見議題是出題重點，其中兒童期與老年期的題目最多；Erikson、Piaget、Kohlberg 與生態系統觀點則是常用的理論架構。',
-    'research': '研究方法是社工師的考科之一，社會行政與部分公職考試以社會研究法、社會科學研究法為名，本頁一併收錄。題目依研究流程排列，從研究典範與倫理、概念化與測量，到抽樣、研究設計、資料蒐集與分析，最後是單案研究、方案評估與行動研究等社會工作應用。社工師測驗題重在辨認概念，歸納與演繹、抽樣方法、內外在效度與調查方式幾乎每年出現。',
+    'research': '本科是最容易取得高分的科目，也是考生最容易在備考期間放棄的。從下方表格的考試趨勢可以發現每則概念的出現機率幾乎相等，意思是研究法不能漏掉任一個重點。題目依研究流程排列，從研究典範與倫理、概念化與測量，到抽樣、研究設計、資料蒐集與分析，最後是單案研究、方案評估與行動研究等社會工作應用。社工師測驗題重在辨認概念，歸納與演繹、抽樣方法、內外在效度與調查方式幾乎每年出現。',   # user's wording 2026-12-13 22:56
 }
 NO_LAW_PAGES = {'practice'}   # no 法規 groups on these pages; their questions are classified by practice concepts (user 2026-12-03 23:11)
 NO_SRC = {**{sid: ['pub'] for sid in ('sw', 'hbse', 'research')}, 'hbse': ['pub', 'adm']}   # hbse also hides 社會行政 (user 2026-12-07);   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
 LAW_GROUPS = ['國際公約', '國內法律']
 MERGE_CATS = {'sw': ('社會福利', {'福利輸送', '社會安全制度', '社會救助與脫貧'})}   # page -> (group, 類別 merged into it) (user 2026-12-12 00:45)
 CAT_LABEL = {}   # (page id, 類別) -> group name shown on that page; empty = show 類別 as is
+# Sidebar in learning order (社會工作概論 user 2026-12-13 22:47; 社工實務、人類行為 22:51): 主題｜概念｜領域｜法規,
+# 領域 split into 人口群／實務場域, small groups shown inside related ones. Display only; vault classification unchanged.
+FIELD_POP = ['兒童社會工作', '婦女社會工作', '老人社會工作', '身障社會工作', '家庭暴力與性別暴力', '原住民社會工作', '新住民社會工作', '性別認同與性取向']
+FIELD_SETTING = ['醫務社會工作', '學校社會工作', '司法社會工作', '心理衛生社會工作', '職場社會工作', '災難社會工作', '長期照顧', '其他實務領域']
+_HIST = ['社會工作定義與功能', '社會工作基礎', '社會工作者角色', '社會工作專業化', '英國發展史', '美國發展史', '德國社會政策發展史', '台灣發展史', '我國社會福利政策綱領', '社會工作教育']
+_CASE = ['個案工作總論', '個案工作基礎', '實施過程與接案', '個案工作歷程與接案', '專業關係', '會談與訪視', '預估與評估工具', '個案預估與評估工具',
+         '處遇計畫與資源連結', '處遇計畫與契約', '社會資源與轉介', '個案管理', '個案紀錄', '結案與追蹤']
+_GROUP = ['團體工作總論', '團體類型', '團體籌備與方案設計', '團體發展階段', '團體動力', '團體領導', '團體領導與帶領技巧', '團體工作模式', '團體紀錄與成效評估']
+_COMM = ['社區工作總論', '社區工作模式', '社區需求評估', '社區資源', '社區能力與社區意識', '社區組織與運作', '社區工作歷程與階段',
+         '社區營造與福利社區化', '社區照顧', '社區產業與經濟發展', '資產為本社區發展']
+_HBSE = ['生命歷程觀點', '精神分析理論', 'Erikson心理社會發展理論', 'Piaget認知發展理論', 'Kohlberg道德發展理論', '依附理論', '社會學習理論',
+         '家庭社會工作', '家庭生命週期', '家庭壓力與溝通', '繼親與混合家庭', '個案工作', '團體工作', '社區工作']
+ITEM_ORDER = _HIST + _CASE + _GROUP + _COMM + _HBSE + FIELD_POP + FIELD_SETTING
+PAGE_LAYOUT = {
+    'sw': dict(field='領域', merge={'社會工作管理': '社會工作行政', '社會福利': '政策理論'},
+               label={'政策理論': '社會福利與政策理論', '角色': '社會工作者角色'},
+               order=['主題', '發展史', '價值與倫理', '角色', '社會工作理論', '個案工作', '團體工作', '社區工作', '家庭社會工作',
+                      '社會工作行政', '政策理論', '社會學理論', '心理學理論', '生命週期發展', '未分類', '人口群', '實務場域']),
+    'practice': dict(field='社會工作實務領域', merge={}, label={},
+               order=['主題', '社會工作基礎與發展史', '價值與倫理', '社會工作與相關理論', '個案工作', '團體工作', '社區工作',
+                      '家庭社會工作', '社會工作行政', '未分類', '人口群', '實務場域']),
+    'hbse': dict(field='領域', merge={'社會救助與脫貧': '政策理論', '福利政策與服務': '政策理論'},
+               label={'政策理論': '社會福利與政策理論', '角色': '社會工作者角色'},
+               order=['主題', '生命週期發展', '心理學理論', '社會學理論', '社會工作理論', '家庭社會工作', '社會工作方法',
+                      '發展史', '角色', '價值與倫理', '政策理論', '研究設計與因果推論', '未分類', '人口群', '實務場域']),
+}
+def page_layout(items, cfg):
+    for n in items:
+        if n['cat'] == cfg['field']:
+            n['sec'] = '領域'; n['cat'] = n['label'] = '實務場域' if n['name'] in FIELD_SETTING else '人口群'
+            continue
+        n['cat'] = cfg['merge'].get(n['cat'], n['cat'])
+        n['label'] = cfg['label'].get(n['cat'], n['cat'])
 TOP_N = 8   # items per list on the overview cards and in the overview table (user 2026-12-02 22:13)
 
 def src_type(src):
@@ -471,6 +504,8 @@ def main():
                 page_items = [n for n in page_items if n['cat'] not in gcats]
                 page_items.append({'name': gname, 'cat': gname, 'label': gname, 'sec': '概念', 'aliases': [], 'other': {},
                                    'essays': sorted(E.values(), key=lambda x: -x['y']), 'mcs': sorted(M.values(), key=lambda x: -x['y'])})
+        if sid in PAGE_LAYOUT:
+            page_layout(page_items, PAGE_LAYOUT[sid])
         # 類別 order on a page: most questions first (user 2026-12-12 00:45); 主題 stays on top, 未分類 and laws last
         size = {}
         for n in page_items: size.setdefault(n['cat'], set()).update((x['src'], 'opts' in x) for x in n['essays'] + n['mcs'])
@@ -480,6 +515,9 @@ def main():
             from new_concepts import RESEARCH_CATS
             order = ['主題'] + list(RESEARCH_CATS) + [UNCLASSIFIED] + LAW_GROUPS
         fixed = FIXED_ORDER
+        if sid in PAGE_LAYOUT:   # learning order (社會工作概論 user 2026-12-13 22:47; 社工實務、人類行為 22:51)
+            order = PAGE_LAYOUT[sid]['order'] + LAW_GROUPS
+            fixed = ITEM_ORDER + FIXED_ORDER
         if sid=='policy':
             from policy_builder import POLICY_ORDER, POLICY_THEMES, POLICY_LABELS
             order = POLICY_ORDER[:-2] + [UNCLASSIFIED] + POLICY_ORDER[-2:]

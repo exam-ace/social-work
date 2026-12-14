@@ -472,7 +472,7 @@ function home(){
     const top = secs => D.items.filter(it=>secs.includes(it.sec)).map(it=>({it, k:(it.cnt[s.id]||[]).filter(keepYT).length})).filter(x=>x.k)
       .sort((a,b)=>b.k-a.k || a.it.name.localeCompare(b.it.name)).slice(0, 8);
     const ol = (label, t) => t.length ? `<div class="sub">${label}</div><ol>` + t.map(x=>`<li><a href="${pageLink(s.id, x.it.name)}">${nm(x.it.name)}</a><span class="n">${fmt(x.k)}</span></li>`).join('') + '</ol>' : '';
-    const tc = top(['主題','概念']), tl = s.id==='policy' ? top(['法規']) : [];
+    const tc = top(['主題','概念','領域']), tl = s.id==='policy' ? top(['法規']) : [];
     let lists;
     if (tl.length && tc.length){   // 社福政策: two small tabs keep the card as long as the others
       const t = policyTab==='法規' ? tl : tc;
@@ -559,7 +559,7 @@ function hotTable(){
       return {it, per, tot: per.reduce((a,b)=>a+b, 0)}; })
     .filter(r=>r.tot).sort((a,b)=>b.tot-a.tot || a.it.name.localeCompare(b.it.name)).slice(0, n);
   const groups = D.cur==='policy' ? [['主題與概念', rowsOf(['主題','概念'], 4)], ['法規', rowsOf(['法規'], 4)]]
-                                  : [['', rowsOf(['主題','概念','法規'], 8)]];
+                                  : [['', rowsOf(['主題','概念','領域','法規'], 8)]];
   if (!groups.some(g=>g[1].length)) return '';
   const yTot = years.map(y => D.allq.filter(a => a[1] === y && keep({y: a[1], t: a[2]})).length), allTot = yTot.reduce((a, b) => a + b, 0);
   const pct = (n, d) => d ? (Math.round(n / d * 1000) / 10).toFixed(1) + '%' : '–';
@@ -829,9 +829,15 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-qstart]')){ startExam(); return; }
   if (e.target.closest('[data-qquick]')){ if (QP.length >= QQ) startQuick(QP); return; }
   const qsb = e.target.closest('[data-qsrc]');
-  if (qsb){ const [m, k] = qsb.dataset.qsrc.split(':'); if (m === 'e') QSE = k; else { QSQ = k; const ok = new Set(qpAll().map(o => o.n.name)); QP = QP.filter(n => ok.has(n)); } quiz(); return; }
+  if (qsb){   // update in place: no re-render, so the page does not jump back to the top (user 2026-12-13 22:45)
+    const [m, k] = qsb.dataset.qsrc.split(':');
+    qsb.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === qsb));
+    if (m === 'e'){ QSE = k; const li = qsb.closest('.qzcard').querySelector('ol li'); if (li) li.textContent = `系統隨機抽取本科目${Math.min(QN, quizPool(QSE).length)}題選擇題`; }
+    else { QSQ = k; const ok = new Set(qpAll().map(o => o.n.name)); QP = QP.filter(n => ok.has(n)); qpRender(); }
+    return;
+  }
   const qnb = e.target.closest('[data-qnum]');
-  if (qnb){ QNQ = +qnb.dataset.qnum; quiz(); return; }
+  if (qnb){ QNQ = +qnb.dataset.qnum; qnb.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === qnb)); return; }
   if (e.target.closest('[data-qagain]')){ if (QZ && QZ.mode === 'quick') startQuick(QZ.names); else startExam(); return; }   // same mode, new draw
   if (e.target.closest('[data-qmodes]')){ qzClear(); if (S.qz) quiz(); else go({qz:1}); return; }   // back to the mode page
   if (e.target.closest('[data-qresume]')){ go({qz:1}); return; }
