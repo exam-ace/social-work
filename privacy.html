@@ -228,8 +228,8 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .qzsrc span{font-size:13px;color:var(--muted);margin-right:4px}
 .qzsrc button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
 .qzsrc button.on{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
-.trendhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.trendhead h2{flex:1 1 auto}
+.trendhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--accent)}   /* the underline belongs to the whole header row so it runs under the 題數／百分比 switch too (user 2026-12-13 23:5x) */
+.trendhead h2{flex:1 1 auto;margin:0;padding:0;border:0}
 .tmode{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .tmode button{border:0;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;padding:3px 12px;cursor:pointer}
 .tmode button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -259,15 +259,16 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .mtabs button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;letter-spacing:.06em;padding:2px 8px 2px 0;cursor:pointer}
 .mtabs button+button{padding-left:8px;border-left:1px solid var(--line)}
 .mtabs button.on{color:var(--accent);font-weight:600}
-table.years td .n{margin-left:6px;white-space:nowrap}
+table.years td .n{margin-left:6px;display:inline-block;white-space:nowrap}
 table.years tr.grp td{background:var(--tag);color:var(--muted);font-size:12px;letter-spacing:.06em;padding:4px 12px;text-align:left}
 .building{color:var(--muted);font-size:14px;margin-top:8px}
 .notice{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
-table.years{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.years{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 table.years th,table.years td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 table.years th:first-child,table.years td:first-child{text-align:left}
 table.years thead th{color:var(--muted);font-weight:600;font-size:13px}
 table.years th{white-space:nowrap}
+table.years col.yc{width:4.8em}   /* fixed number columns so switching 題數／百分比 never shifts the layout (user 2026-12-13 23:5x) */
 table.years tr:last-child td{border-bottom:0}
 .tscroll{overflow-x:auto}
 body.nonav nav{display:none}
@@ -282,7 +283,6 @@ body.nonav #menuBtn{display:none!important}
  .stats{gap:20px}
  table.years{font-size:14px}
  table.years th,table.years td{padding:8px 7px}
- table.years td:first-child{min-width:8.5em}
 }
 @media (max-width:600px){   /* phones: slimmer menu without counts (user 2026-12-04 21:16) */
  nav{width:min(230px,62vw)}
@@ -564,7 +564,7 @@ function hotTable(){
   const yTot = years.map(y => D.allq.filter(a => a[1] === y && keep({y: a[1], t: a[2]})).length), allTot = yTot.reduce((a, b) => a + b, 0);
   const pct = (n, d) => d ? (Math.round(n / d * 1000) / 10).toFixed(1) + '%' : '–';
   const cell = (n, k) => TMODE === 'p' ? pct(n, yTot[k]) : fmt(n), totCell = n => TMODE === 'p' ? pct(n, allTot) : fmt(n);
-  let h = `<div class="trendhead"><h2>近5年考試趨勢</h2><div class="tmode"><button data-tmode="n" class="${TMODE === 'n' ? 'on' : ''}">題數</button><button data-tmode="p" class="${TMODE === 'p' ? 'on' : ''}">百分比</button></div></div><div class="tscroll"><table class="years"><thead><tr><th>熱門考點</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+  let h = `<div class="trendhead"><h2>近5年考試趨勢</h2><div class="tmode"><button data-tmode="n" class="${TMODE === 'n' ? 'on' : ''}">題數</button><button data-tmode="p" class="${TMODE === 'p' ? 'on' : ''}">百分比</button></div></div><div class="tscroll"><table class="years" style="min-width:${8.5 + 4.8 * (years.length + 1)}em"><colgroup><col>${years.map(() => '<col class="yc">').join('')}<col class="yc"></colgroup><thead><tr><th>熱門考點</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
   for (const [label, rows] of groups){
     if (!rows.length) continue;
     if (label) h += `<tr class="grp"><td colspan="${years.length+2}">${label}</td></tr>`;
