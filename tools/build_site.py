@@ -198,24 +198,6 @@ def read_trends(hitems):
     if not any(g['cards'] for g in groups): return None
     return {'updated': f'{upd.group(3)}-{upd.group(2)}-{upd.group(1)}' if upd else '', 'groups': groups}
 
-UPDATES = os.path.join(os.path.dirname(SW), 'Site', 'sw', 'updates.md')   # 更新／排期 on the 關於 page (user 2026-12-05 03:06; moved from 主頁 11:29)
-def read_updates():
-    """Home-page 更新公告 (latest 3; line: - YYYY-MM-DD HH:MM | 類型 | 說明, US Eastern time) and 規劃中 (one item per line)
-    from Obsidian/Site/sw/updates.md. Only major site updates go there (rules in that file)."""
-    if not os.path.exists(UPDATES): return None
-    from zoneinfo import ZoneInfo
-    news, plan, sec = [], [], None
-    for l in open(UPDATES, encoding='utf-8'):
-        if l.startswith('## '): sec = {'更新': 'news', '更新公告': 'news', '排期': 'plan', '規劃中': 'plan'}.get(l[3:].strip()); continue
-        if not l.startswith('- '): continue
-        m = re.match(r'- (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\|\s*([^|]+?)\s*\|\s*(.+)', l.strip())
-        if sec == 'news' and m:
-            t = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('America/New_York'))
-            news.append({'t': t.isoformat(), 'type': m.group(2), 'text': m.group(3).strip()})
-        elif sec == 'plan': plan.append(l[2:].strip())
-    news.sort(key=lambda x: x['t'], reverse=True)
-    return {'news': news[:3], 'plan': plan[:3]} if news or plan else None
-
 def load_answers():
     """tag text -> answer line for MC questions with a checked answer (concept.answer_raw: answer md + original
     question PDF). Others get no 解答 button."""
@@ -303,6 +285,26 @@ def practice_menu(items):
                 redirects[it['name']]=name
         result.append(row)
     return result, redirects
+
+NOTE_PAGES = {'research': '研究方法'}   # 筆記 sub-tab: study notes in <SW>/notes/<folder>/, one per concept (user 2026-12-13 21:04)
+def load_notes(folder):
+    """{concept name: HTML} from <SW>/notes/<folder>/*.md (frontmatter dropped)."""
+    import markdown
+    d = os.path.join(SW, 'notes', folder); out = {}
+    if not os.path.isdir(d): return out
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.md'): continue
+        body = open(os.path.join(d, f), encoding='utf-8').read()
+        if body.startswith('---'): body = body.split('---', 2)[2]
+        html = markdown.markdown(body.strip(), extensions=['tables', 'fenced_code'])
+        out[f[:-3]] = html.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
+    return out
+def attach_notes(items, notes):
+    """Give each item its note; a pooled 其他<類別> item gets the notes of its member concepts, each under its name."""
+    for it in items:
+        if it['name'] in notes: it['note'] = notes[it['name']]; continue
+        parts = [f'<h2 class="ntitle">{n}</h2>' + notes[n] for n in it.get('aliases', []) if n in notes]
+        if parts: it['note'] = ''.join(parts)
 
 RESEARCH_MIN = 5   # 研究法: notes under 5 questions are pooled as 其他<類別> (user 2026-12-12 23:16)
 def research_menu(items):
@@ -448,6 +450,8 @@ def main():
             page_items, redirects = practice_menu(page_items)
         if sid=='research':
             page_items, redirects = research_menu(page_items)
+        if sid in NOTE_PAGES:
+            attach_notes(page_items, load_notes(NOTE_PAGES[sid]))
         if sid=='practice' and '成年期' not in {n['name'] for n in page_items} and any(n['name']=='家庭社會工作' for n in page_items):
             # The only former 成年期 case asks for a family assessment.
             redirects['成年期']='家庭社會工作'
@@ -528,7 +532,10 @@ def main():
         write(out,sid+'.html',data['name']+'｜'+TITLE,data)
     home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()), trends=read_trends(hitems))
     write(out, 'index.html', TITLE, home)
-    write(out, 'about.html', '關於｜' + TITLE, dict(common, kind='about', updates=read_updates()))
+    write(out, 'about.html', '關於｜' + TITLE, dict(common, kind='about'))   # 更新／排期 removed (user 2026-12-13 22:28)
+    for pid, ptitle in (('privacy', '隱私聲明'), ('copyright', '版權聲明'), ('disclaimer', '免責聲明')):   # own pages, footer links (user 2026-12-13 22:28)
+        write(out, pid + '.html', ptitle + '｜' + TITLE, dict(common, kind='legal', page=pid))
+    write(out, 'law.html', '行政法｜' + TITLE, dict(common, kind='law'))   # coming soon; later the separate 行政法 site
     print(f'index.html: {len(allq)} questions, {len(papers)} papers, {len(items)} items; updated {updated}')
     print(f'answers: {len(ANS)} MC questions have a 解答 button')
     print('\n'.join(report))
