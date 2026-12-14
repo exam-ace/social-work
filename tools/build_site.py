@@ -85,7 +85,7 @@ MERGE_CATS = {'sw': ('社會福利', {'福利輸送', '社會安全制度', '社
 CAT_LABEL = {}   # (page id, 類別) -> group name shown on that page; empty = show 類別 as is
 # Sidebar in learning order (社會工作概論 user 2026-12-13 22:47; 社工實務、人類行為 22:51): 主題｜概念｜領域｜法規,
 # 領域 split into 人口群／實務場域, small groups shown inside related ones. Display only; vault classification unchanged.
-FIELD_POP = ['兒童社會工作', '婦女社會工作', '老人社會工作', '身障社會工作', '家庭暴力與性別暴力', '原住民社會工作', '新住民社會工作', '性別認同與性取向']
+FIELD_POP = ['兒童社會工作', '婦女社會工作', '老人社會工作', '身障社會工作', '家庭暴力與性別暴力', '原住民社會工作', '新住民社會工作', '性別認同與性取向', '遊民與居住']
 FIELD_SETTING = ['醫務社會工作', '學校社會工作', '司法社會工作', '心理衛生社會工作', '職場社會工作', '災難社會工作', '長期照顧', '其他實務領域']
 _HIST = ['社會工作定義與功能', '社會工作基礎', '社會工作者角色', '社會工作專業化', '英國發展史', '美國發展史', '德國社會政策發展史', '台灣發展史', '我國社會福利政策綱領', '社會工作教育']
 _CASE = ['個案工作總論', '個案工作基礎', '實施過程與接案', '個案工作歷程與接案', '專業關係', '會談與訪視', '預估與評估工具', '個案預估與評估工具',
@@ -93,9 +93,11 @@ _CASE = ['個案工作總論', '個案工作基礎', '實施過程與接案', '�
 _GROUP = ['團體工作總論', '團體類型', '團體籌備與方案設計', '團體發展階段', '團體動力', '團體領導', '團體領導與帶領技巧', '團體工作模式', '團體紀錄與成效評估']
 _COMM = ['社區工作總論', '社區工作模式', '社區需求評估', '社區資源', '社區能力與社區意識', '社區組織與運作', '社區工作歷程與階段',
          '社區營造與福利社區化', '社區照顧', '社區產業與經濟發展', '資產為本社區發展']
-_HBSE = ['生命歷程觀點', '精神分析理論', 'Erikson心理社會發展理論', 'Piaget認知發展理論', 'Kohlberg道德發展理論', '依附理論', '社會學習理論',
-         '家庭社會工作', '家庭生命週期', '家庭壓力與溝通', '繼親與混合家庭', '個案工作', '團體工作', '社區工作']
+_HBSE = ['生命歷程觀點', '精神分析理論', 'Erikson心理社會發展理論', 'Piaget認知發展理論', 'Vygotsky社會文化理論', 'Kohlberg道德發展理論', '依附理論', '社會學習理論',
+         '智力理論', '家庭社會工作', '家庭生命週期', '家庭壓力與溝通', '親職教養風格', '繼親與混合家庭', '個案工作', '團體工作', '社區工作']
 ITEM_ORDER = _HIST + _CASE + _GROUP + _COMM + _HBSE + FIELD_POP + FIELD_SETTING
+# HBSE topic notes of 2026-12-14 (user 02:43): shown after the life stages, in life order
+HBSE_TOPICS = ['情緒與氣質發展', '自我認同與自我概念', '性別角色發展', '愛情與親密關係', '貧窮與發展', '老化理論', '悲傷與失落']
 PAGE_LAYOUT = {
     'sw': dict(field='領域', merge={'社會工作管理': '社會工作行政', '社會福利': '政策理論'},
                label={'政策理論': '社會福利與政策理論', '角色': '社會工作者角色'},
@@ -569,7 +571,7 @@ def main():
         fixed = FIXED_ORDER
         if sid in PAGE_LAYOUT:   # learning order (社會工作概論 user 2026-12-13 22:47; 社工實務、人類行為 22:51)
             order = PAGE_LAYOUT[sid]['order'] + LAW_GROUPS
-            fixed = ITEM_ORDER + FIXED_ORDER
+            fixed = ITEM_ORDER + FIXED_ORDER + HBSE_TOPICS
         if sid=='policy':
             from policy_builder import POLICY_ORDER, POLICY_THEMES, POLICY_LABELS
             order = POLICY_ORDER[:-2] + [UNCLASSIFIED] + POLICY_ORDER[-2:]
