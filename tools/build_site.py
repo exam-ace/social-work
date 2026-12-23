@@ -1,5 +1,5 @@
 """Build the review website (multi-page, self-contained HTML files) from the SW vault.
-Usage (from the social-work folder):
+Usage (activate the Python environment in README.md first):
     python3 tools/build_site.py                 # writes the pages into this repo
     python3 tools/build_site.py --sw <SW vault> # if the vault is not at the default path
 Reads output/概念筆記, output/福利法規/<國際公約|國內法律> and exams/papers in the SW vault,
@@ -7,48 +7,43 @@ and the exam-paper parser concept.py in <SW>/LLM/scripts.
 Writes index.html (overview) and one page per subject (SUBJECTS below). Data is embedded; no other files.
 Design lives in site_template.html (same folder); never edit the generated HTML by hand.
 Moved here from SW/LLM/scripts on 2026-12-04 so that site-only changes touch this repo only (user 00:28).
-Site memo and change log: Obsidian/Site (memo-review-site.md, log-site.md).
+Site memo and change log: Obsidian/Site/sw (memo-review-site.md, log-site.md).
 """
 import os, re, sys, glob, json, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)   # social-work repo root: the pages are written here
 def find_sw():
+    # Explicit roots are authoritative. A typo must not select a different vault.
     if '--sw' in sys.argv:
-        i = sys.argv.index('--sw'); p = sys.argv[i + 1]; del sys.argv[i:i + 2]
-        return os.path.expanduser(p)
-    for p in (os.environ.get('SW_VAULT', ''),
-              '~/Library/CloudStorage/OneDrive-montgomerycollege.edu/Obsidian/SW',   # user's Mac
-              '~/mnt/SW'):                                                          # alternate mount on the Mac
-        if p and os.path.isdir(os.path.join(os.path.expanduser(p), 'LLM', 'scripts')):
-            return os.path.expanduser(p)
-    sys.exit('SW vault not found; pass --sw <path to Obsidian/SW>')
+        i = sys.argv.index('--sw')
+        if i + 1 == len(sys.argv) or sys.argv[i + 1].startswith('--'):
+            sys.exit('--sw requires a vault path')
+        roots = [sys.argv[i + 1]]
+        del sys.argv[i:i + 2]
+    elif 'SW_VAULT' in os.environ:
+        roots = [os.environ['SW_VAULT']]
+    else:
+        roots = ['~/Library/CloudStorage/OneDrive-montgomerycollege.edu/Obsidian/SW',
+                 '~/mnt/SW']
+    for root in roots:
+        path = os.path.abspath(os.path.expanduser(root))
+        if root and os.path.isfile(os.path.join(path, 'LLM', 'scripts', 'concept.py')):
+            return path
+    sys.exit(f'SW vault not found: {roots!r}. Check --sw or SW_VAULT.')
+
 SW = find_sw()
 sys.path.insert(0, os.path.join(SW, 'LLM', 'scripts'))
 from concept import ROOT, papers as count_papers, answer_raw, tag, render_e, render_mc   # papers(): which questions count is decided only in concept.py
-try:
-    from extras import PAGE_OVERRIDE   # single questions shown on another subject page (classification lives in the SW vault)
-except ImportError:
-    PAGE_OVERRIDE = {}
-try:
-    from new_concepts import RESIDUAL_OF   # method overview note -> its sub-notes (SW vault)
-except ImportError:
-    RESIDUAL_OF = {}
+from extras import PAGE_OVERRIDE
+from new_concepts import RESEARCH, RESIDUAL_OF
 
 NOTES = os.path.join(SW, 'output', '概念筆記')
 LAWS = os.path.join(SW, 'output', '福利法規')
 TITLE = '社工登科'   # renamed from 歷年試題彙總 by user 2026-12-07 (before: 社工師歷屆試題複習, 2026-12-02 23:53); header shows a beta badge (BETA)
 BETA = True
-# (page id, page name, exam-paper folder or None)
-# The order here is the order of the subject bar, the overview cards and the year table.
-SUBJECTS = [
-    ('practice', '社工實務與直接服務',   '社工直接服務與實務'),
-    ('policy',   '社福政策及法規',       '政策及法規'),
-    ('sw',       '社會工作概論',         '社會工作'),
-    ('hbse',     '人類行為與社會環境',   '人類行為與社會環境'),
-    ('research', '研究方法',             '社會工作研究方法'),
-    # ('admin', '社會工作管理') removed: no longer an exam subject from 2026 (115年) (user 2026-12-04 00:52)
-]
+from sw_config import load
+SUBJECTS = load("subjects").SUBJECTS
 # group order in the menu (user 2026-12-02 17:38); add new 類別 here
 # 類別 renamed and 主題 (formerly 國家政策) moved to its own menu section above 概念 (user 2026-12-02 22:13)
 from new_concepts import CAT_ORDER as _CO   # 類別 order is defined once, in the SW vault (2026-12-05)
@@ -80,7 +75,7 @@ SUBJECT_INTRO = {   # paragraphs split by a blank line (\n\n); 社工實務 (21:
 }
 NO_LAW_PAGES = {'practice'}   # no 法規 groups on these pages; their questions are classified by practice concepts (user 2026-12-03 23:11)
 NO_SRC = {**{sid: ['pub'] for sid in ('sw', 'hbse', 'research')}, 'hbse': ['pub', 'adm']}   # hbse also hides 社會行政 (user 2026-12-07);   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
-LAW_GROUPS = ['國際公約', '國內法律']
+LAW_GROUPS = list(load('laws').FOLDER.values())
 MERGE_CATS = {'sw': ('社會福利', {'福利輸送', '社會安全制度', '社會救助與脫貧'})}   # page -> (group, 類別 merged into it) (user 2026-12-12 00:45)
 CAT_LABEL = {}   # (page id, 類別) -> group name shown on that page; empty = show 類別 as is
 # Sidebar in learning order (社會工作概論 user 2026-12-13 22:47; 社工實務、人類行為 22:51): 主題｜概念｜領域｜法規,
@@ -203,12 +198,11 @@ def method_views(items):
         merge.append({'name': g, 'cat': METHOD_CAT, 'sec': '概念', 'aliases': al, 'essays': E, 'mcs': M})
     return split, merge
 
-TRENDS = os.path.join(SW, 'LLM', 'trend-index.md')   # 社會趨勢 cards on the home page (user 2026-12-04 14:25; rules: SW/LLM/memo-topic-trends.md)
+TRENDS = os.path.join(SW, 'LLM', 'trend-index.md')   # 社會趨勢 cards on the home page (user 2026-12-04 14:25; rules: SW/LLM/rules/trends.md)
 def read_trends(hitems):
-    """Home-page 社會趨勢 cards (one slide per ### group) from the '## 網站卡片' section of trend-index.md (static, 3–5 cards).
+    """Home-page 社會趨勢 cards (one slide per ### group) from the '## 網站卡片' section of trend-index.md (at most six approved cards per group).
     Line format: - 標題｜一句說明｜考點、考點 (note names). Each 考點 links to the policy page when it is there,
     otherwise to the first page that has it; unknown names are dropped."""
-    if not os.path.exists(TRENDS): return None
     s = open(TRENDS, encoding='utf-8').read()
     m = re.search(r'(?m)^## 網站卡片.*\n([\s\S]*?)(?=^## |\Z)', s)
     if not m: return None
@@ -220,7 +214,10 @@ def read_trends(hitems):
         if not groups: groups.append({'label': '', 'cards': []})
         cards = groups[-1]['cards']
         parts = [x.strip() for x in l[2:].split('｜')]
-        title, desc = parts[0], parts[1] if len(parts) > 1 else ''
+        if (re.match(r'^\[[^\]]*\]', parts[0]) or len(parts) != 3
+                or not all(parts) or parts[0].startswith('候選')):
+            raise ValueError(f"網站卡片僅接受已確認的標題、說明與考點，請先整理 {groups[-1]['label']} 的候選與勾選")
+        title, desc = parts[:2]
         links = []
         for n in (re.split('[、,，]', parts[2]) if len(parts) > 2 else []):
             n = SITE_NAME.get(n.strip(), n.strip()); h = hitems.get(n)
@@ -228,8 +225,11 @@ def read_trends(hitems):
             sid = 'policy' if 'policy' in h['cnt'] else next(i for i, _, _ in SUBJECTS if i in h['cnt'])
             links.append([n, sid])
         cards.append({'title': title, 'desc': desc, 'links': links})
+    if len({g['label'] for g in groups}) != len(groups):
+        raise ValueError('網站卡片分組重複，請先合併並確認替換項目')
     for g in groups:
-        if len(g['cards']) > 6: print(f"warning: 社會趨勢 {g['label']} has {len(g['cards'])} cards (max 6 per page; user 2026-12-05 01:15)")
+        if len(g['cards']) > 6:
+            raise ValueError(f"社會趨勢 {g['label']} 超過六張，請先確認替換項目")
     if not any(g['cards'] for g in groups): return None
     return {'updated': f'{upd.group(3)}-{upd.group(2)}-{upd.group(1)}' if upd else '', 'groups': groups}
 
@@ -326,7 +326,6 @@ def load_notes(folder):
     """{concept name: HTML} from <SW>/notes/<folder>/*.md (frontmatter dropped)."""
     import markdown
     d = os.path.join(SW, 'notes', folder); out = {}
-    if not os.path.isdir(d): return out
     for f in sorted(os.listdir(d)):
         if not f.endswith('.md'): continue
         body = open(os.path.join(d, f), encoding='utf-8').read()
@@ -345,7 +344,7 @@ def note_question(y, s, n):
     global _NQ
     if _NQ is None:
         _NQ = {(q['y'], q['cls'], q['n']): q for _, qs in count_papers() for q in qs
-               if q['folder'] == '社會工作研究方法' and q['sec'] == 'mc'}
+               if q['folder'] == RESEARCH and q['sec'] == 'mc'}
     return _NQ.get((int(y), f'社工師第{s}次', int(n)))
 def exam_card(q):
     import markdown
@@ -449,6 +448,17 @@ def policy_menu(items):
     return result, redirects
 
 def main():
+    try:
+        import markdown
+        markdown.Markdown(extensions=['tables', 'fenced_code'])
+    except ImportError as exc:
+        sys.exit(f'{sys.executable}: {exc}. Activate the environment in README.md.')
+    for directory in [ROOT, NOTES, *(os.path.join(LAWS, g) for g in LAW_GROUPS),
+                      *(os.path.join(SW, 'notes', f) for f in NOTE_PAGES.values())]:
+        if not os.path.isdir(directory):
+            sys.exit(f'Missing SW input directory: {directory}')
+    if not os.path.isfile(TRENDS):
+        sys.exit(f'Missing website trend source: {TRENDS}')
     out = sys.argv[1] if len(sys.argv) > 1 else REPO
     if out.endswith('.html'): out = os.path.dirname(out)
     os.makedirs(out, exist_ok=True)
@@ -606,7 +616,7 @@ def main():
         # Preserve links when a standalone law drops below the filing threshold.
         names = {it['name'] for it in page_items}
         for item in page_items:
-            if item['name'] == '冷門法規':
+            if item['name'] == load('laws').RARE:
                 for law in item['aliases']:
                     if law not in names:
                         data.setdefault('redirects', {}).setdefault(law, item['name'])
@@ -616,13 +626,14 @@ def main():
         pages[sid]=data
         report.append(f'{sid}.html: {len(page_items)} items, {sum(len(n["essays"]) for n in page_items)} essay + '
                       f'{sum(len(n["mcs"]) for n in page_items)} MC entries')
+    trends = read_trends(hitems)  # Validate before writing any page.
     # Retain cross-subject links only when the target still exists.
     visible = {sid:{it['name'] for it in data['items']} for sid,data in pages.items()}
     for sid,data in pages.items():
         for it in data['items']:
             it['other'] = {k:v for k,v in it['other'].items() if it['name'] in visible.get(k,set())}
         write(out,sid+'.html',data['name']+'｜'+TITLE,data)
-    home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()), trends=read_trends(hitems))
+    home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()), trends=trends)
     write(out, 'index.html', TITLE, home)
     write(out, 'about.html', '關於｜' + TITLE, dict(common, kind='about'))   # 更新／排期 removed (user 2026-12-13 22:28)
     for pid, ptitle in (('privacy', '隱私聲明'), ('copyright', '版權聲明'), ('disclaimer', '免責聲明')):   # own pages, footer links (user 2026-12-13 22:28)
