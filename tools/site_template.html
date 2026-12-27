@@ -460,14 +460,17 @@ body.office .soontitle{-webkit-text-fill-color:var(--accent);background:none}
   background:none;border:0;border-radius:6px;color:var(--reader-ink);text-align:left;
   min-height:38px;font:inherit;font-size:14px;padding:5px 9px;cursor:pointer
 }
-.research-chapters button:is(:hover,[aria-pressed=true]) {background:var(--reader-selected);color:var(--reader-accent)}
-.research-chapters button[aria-pressed=true] {font-weight:700}
+.research-chapters button:hover:not([aria-pressed=true]) {background:var(--reader-bg)}
+.research-chapters button[aria-pressed=true] {background:var(--reader-selected);color:var(--reader-accent);font-weight:700}
 .research-board,.research-page {background:var(--reader-paper);padding:22px 28px;border-radius:12px;min-width:0}
-.research-chapter-head {display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.research-chapter-head {
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;gap:10px
+}
 .research-chapter-head h3,.research-page h2.title {margin:0;padding:0;border:0;line-height:1.35}
 .research-directory .research-board {padding:10px;border:1px solid var(--reader-line);border-radius:8px}
-.research-directory .research-chapter-head h3 {font-size:1.05rem}
-.research-directory .research-board ul {columns:auto}
+.research-directory .research-chapter-head h3 {font-size:1.05rem;overflow-wrap:anywhere}
+.research-directory .research-chapter-head:has(.research-cta) h3 {padding-top:6px}
+.research-directory .research-board ul {columns:auto;margin-top:7px}
 .research-board ul {margin:9px 0 4px;padding:0;list-style:none;columns:2;column-gap:30px}
 .research-board li {break-inside:avoid}
 .research-board li a {display:block;width:fit-content;min-height:39px;color:var(--reader-accent);padding:5px 0;text-underline-offset:4px}
@@ -487,6 +490,16 @@ body.office .soontitle{-webkit-text-fill-color:var(--accent);background:none}
   background:var(--reader-accent);border:1px solid var(--reader-accent);text-decoration:none;cursor:pointer;
 }
 .research-page .research-cta:hover,.research-board .research-cta:hover {filter:brightness(.92)}
+.research-board .research-chapter-head .research-cta {
+  white-space:nowrap;background:transparent;color:var(--reader-accent);border-color:var(--reader-line)
+}
+.research-board .research-chapter-head .research-cta:hover {background:var(--reader-selected);filter:none}
+.research-reader:not(.office) #content > .qzbar .qzbtn:not(.ghost) {
+  min-height:40px;border-radius:6px;border-color:var(--reader-accent);
+  background:var(--reader-accent);color:var(--reader-paper)
+}
+.research-reader:not(.office) #content > .qzbar .qzbtn:not(.ghost):hover {filter:brightness(.92)}
+.research-quick-actions {margin:0 0 10px}
 .research-page .research-next {margin-top:16px}
 .research-page .q {max-width:680px}
 .research-types {display:flex;gap:5px 10px;flex-wrap:wrap;margin:8px 0 13px}
@@ -515,6 +528,7 @@ body.office .soontitle{-webkit-text-fill-color:var(--accent);background:none}
   .research-tabs {gap:2px 6px;margin-bottom:14px}
   .research-tabs a {gap:4px;font-size:15px}
   .research-tabs svg {width:14px;height:14px}
+  .research-quick-actions {justify-content:flex-end}
 }
 @media (max-width:640px) {
   .research-summary,.research-trend,.research-directory {padding:12px}
@@ -616,7 +630,7 @@ function researchOverview(){
   const Q = D.allq.filter(a=>keep({y:a[1],t:a[2]})), E = Q.filter(a=>a[3]).length;
   const items = researchItems({kind:'cat',key:researchCategory});
   const visible = items.filter(it => count(it) || (!S.f.size && !S.y.size && it.note));
-  const practiceCount = Math.min(RESEARCH_DRAW,researchPool({kind:'cat',key:researchCategory}).length);
+  const canPractice = researchPool({kind:'cat',key:researchCategory}).length > 0;
   const title = items[0]?.label || researchCategory;
   const trend = hotTable({heading:'近五年考情趨勢',compact:true});
   content.innerHTML = `<div class="research-catalogue">
@@ -635,9 +649,9 @@ function researchOverview(){
         <div class="research-catalogue-grid"><div class="research-chapters" role="group" aria-label="研究流程分類">
           ${D.cats.map(cat => `<button data-research-chapter="${esc(cat)}" aria-pressed="${cat===researchCategory}">${nm(cat)}</button>`).join('')}
         </div><section class="research-board">
-          <div class="research-chapter-head"><h3>${nm(title)}</h3>${practiceCount
-            ? researchPracticeButton('cat',researchCategory,'練習此類') : ''}</div>
-          ${practiceCount ? `<p class="meta">從此類隨機抽 ${practiceCount} 題，作答後顯示解答。</p>` : ''}
+          <div class="research-chapter-head"><h3>${nm(title)}</h3>
+            ${canPractice ? researchPracticeButton('cat',researchCategory,'練習此類') : ''}
+          </div>
           ${visible.length ? `<ul>${visible.map(it => `<li><a href="${hashOf({name:it.name,tab:'',p:1})}">${nm(it.name)}</a></li>`).join('')}</ul>`
             : '<p class="meta">目前篩選沒有符合的考題。</p>'}
         </section></div>
@@ -1126,9 +1140,11 @@ function quiz(){
   const N = QZ.list.length;
   if (QZ.mode === 'quick' && QZ.stage === 'run'){   // 牛刀小試: answer shows at once and is locked, no clock
     const i = QZ.i, x = byS.get(QZ.list[i]);
+    const question = q(x, i + 1, true, true);
+    const next = `<div class="qzbar${QZ.scope ? ' research-quick-actions' : ''}"><button class="qzbtn" data-qnext="1">${i + 1 < N ? '下一題 ›' : '看結果'}</button></div>`;
     h = `<div class="title">${ttl}</div><div class="meta">${esc(D.name)}・${QZ.names.map(esc).join('、')}</div>`
       + `<div class="qzhead"><span>第 ${i + 1} / ${N} 題</span><span id="qzright">答對 ${qzRight()} 題</span></div>`
-      + q(x, i + 1, true, true) + `<div class="qzbar"><button class="qzbtn" data-qnext="1">${i + 1 < N ? '下一題 ›' : '看結果'}</button></div>`;
+      + (QZ.scope ? next + question : question + next);
     /* research-only */
     if (QZ.scope) {
       const href = hashOf({name:QZ.scope.kind==='item' ? QZ.scope.key : '',tab:'practice',p:1});
