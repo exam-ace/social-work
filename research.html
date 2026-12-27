@@ -389,6 +389,149 @@ body.office .qzbtn,body.office .ansbtn,body.office .filter button,body.office .p
 body.office .note{line-height:1.7}
 body.office .hotlogo{background:#fff2cc;color:#c65911}
 body.office .soontitle{-webkit-text-fill-color:var(--accent);background:none}
+/* research-only */
+.research-reader:not(.office) {
+  --reader-bg:#e9ebf3;
+  --reader-paper:#fdfdff;
+  --reader-ink:#22253b;
+  --reader-accent:#3437a0;
+  --reader-selected:#e4e6ff;
+  --reader-line:#d4d8e5;
+  --reader-muted:#555b71;
+  background:var(--reader-bg);
+  color:var(--reader-ink);
+}
+@media (prefers-color-scheme:dark) {
+  .research-reader:not(.office) {
+    --reader-bg:#18192a;
+    --reader-paper:#23253a;
+    --reader-ink:#fcfcff;
+    --reader-accent:#c4c6ff;
+    --reader-selected:#393c66;
+    --reader-line:#42465f;
+    --reader-muted:#bfc5dc;
+  }
+}
+.research-reader:not(.office) .layout {height:calc(100% - var(--head) - 1px)}
+.research-reader:not(.office) main {min-width:0}
+.research-reader:not(.office) #nav {background:var(--reader-bg);border-color:var(--reader-line)}
+.research-reader:not(.office) #list {padding:16px}
+.research-reader:not(.office) #list a {min-height:37px}
+.research-reader:not(.office) #list a.active {background:var(--reader-selected);color:var(--reader-accent)}
+.research-reader:not(.office) .bar :focus-visible,
+.research-reader:not(.office) #nav :focus-visible,
+.research-reader:not(.office) .wrap :focus-visible {outline:2px solid var(--reader-accent);outline-offset:2px}
+.research-reader:not(.office) .wrap> .research-catalogue {max-width:1150px;margin-inline:auto}
+.research-reader:not(.office) .wrap:has(> .research-catalogue) {max-width:none}
+@media (min-width:821px) {
+  .research-reader.research-overview:not(.office) #menuBtn {display:block}
+  .research-reader.research-overview:not(.office) #nav {
+    position:fixed;left:0;top:calc(var(--head) + 1px);bottom:0;z-index:19;visibility:hidden;
+  }
+  .research-reader.research-overview:not(.office) #nav.open {visibility:visible;box-shadow:12px 0 32px #20214525}
+}
+.research-summary {padding:18px 22px;background:var(--reader-paper);border-radius:12px}
+.research-catalogue-top {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.research-section-title,.research-trend .trendhead h2 {
+  font-size:1.25rem;line-height:1.4;margin:0;border:0;padding:0
+}
+.research-catalogue-top .qzrow {margin:0}
+.research-catalogue-top .hotlogo {display:none}
+.research-catalogue-top .qzbtn {background:none;color:var(--reader-accent);border-color:var(--reader-line)}
+.research-intro {max-width:54rem;margin:6px 0 9px;color:var(--reader-ink);line-height:1.75;white-space:pre-line}
+.research-overview-controls {display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.research-overview-controls .meta,.research-overview-controls .srcbar {margin:0}
+.research-source {display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap}
+.research-sections {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:16px;align-items:start;margin-top:16px}
+.research-trend,.research-directory {background:var(--reader-paper);padding:16px;border-radius:12px;min-width:0}
+.research-trend .trendhead {margin:0 0 9px;border-bottom:0;padding:0;gap:6px}
+.research-trend .tscroll {border:1px solid var(--reader-line);border-radius:8px}
+.research-trend table.years {border:0;border-radius:0;overflow:visible}
+.research-trend table.years col.yc {width:3.65em}
+.research-trend table.years :is(td,th) {padding:6px}
+.research-trend table.years :is(td,th):first-child {padding-left:10px}
+.research-trend table.years thead th {background:var(--reader-selected);color:var(--reader-ink)}
+.research-trend table.years td .n {display:none}
+.research-trend table.years td a {text-underline-offset:3px;color:var(--reader-accent)}
+.research-trend-hint,.research-directory-jump {display:none}
+.research-catalogue-grid {display:grid;grid-template-columns:minmax(128px, .86fr) minmax(0, 1fr);gap:10px;margin-top:9px;align-items:start}
+.research-chapters {display:grid;align-content:start;gap:3px}
+.research-chapters button {
+  background:none;border:0;border-radius:6px;color:var(--reader-ink);text-align:left;
+  min-height:38px;font:inherit;font-size:14px;padding:5px 9px;cursor:pointer
+}
+.research-chapters button:is(:hover,[aria-pressed=true]) {background:var(--reader-selected);color:var(--reader-accent)}
+.research-chapters button[aria-pressed=true] {font-weight:700}
+.research-board,.research-page {background:var(--reader-paper);padding:22px 28px;border-radius:12px;min-width:0}
+.research-chapter-head {display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.research-chapter-head h3,.research-page h2.title {margin:0;padding:0;border:0;line-height:1.35}
+.research-directory .research-board {padding:10px;border:1px solid var(--reader-line);border-radius:8px}
+.research-directory .research-chapter-head h3 {font-size:1.05rem}
+.research-directory .research-board ul {columns:auto}
+.research-board ul {margin:9px 0 4px;padding:0;list-style:none;columns:2;column-gap:30px}
+.research-board li {break-inside:avoid}
+.research-board li a {display:block;width:fit-content;min-height:39px;color:var(--reader-accent);padding:5px 0;text-underline-offset:4px}
+.research-page {max-width:820px;margin-inline:auto;padding:25px 35px 30px}
+.research-page h2.title {font-size:2rem;margin-top:6px}
+.research-back {color:var(--reader-accent);font-size:14px;text-underline-offset:4px}
+.research-tabs {display:flex;gap:2px 15px;flex-wrap:wrap;border-bottom:1px solid var(--reader-line);margin:11px 0 18px}
+.research-tabs a {display:inline-flex;align-items:center;gap:6px;padding:8px 2px;min-height:42px;font-weight:600;color:var(--reader-muted);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.research-tabs svg {width:16px;height:16px;flex:none}
+.research-tabs a:is([aria-current=page],:hover) {color:var(--reader-accent);border-bottom-color:var(--reader-accent)}
+.research-page .note {max-width:43rem}
+.research-page .note h2,.research-page .note h3,.research-page .note h4 {border-bottom:0}
+.research-page .note .ntitle {font-size:1.3em}
+.research-page .research-cta,.research-board .research-cta {
+  appearance:none;display:inline-flex;align-items:center;min-height:40px;font:inherit;font-size:14px;
+  font-weight:650;border-radius:6px;padding:5px 12px;color:var(--reader-paper);
+  background:var(--reader-accent);border:1px solid var(--reader-accent);text-decoration:none;cursor:pointer;
+}
+.research-page .research-cta:hover,.research-board .research-cta:hover {filter:brightness(.92)}
+.research-page .research-next {margin-top:16px}
+.research-page .q {max-width:680px}
+.research-types {display:flex;gap:5px 10px;flex-wrap:wrap;margin:8px 0 13px}
+.research-types a {
+  color:var(--reader-accent);padding:5px 8px;border-radius:5px;text-decoration:none;min-height:36px;font-size:14px
+}
+.research-types a[aria-current=page] {background:var(--reader-selected);font-weight:700}
+.research-page .exam-data:focus-visible,.research-page .tw:focus-visible,.research-trend .tscroll:focus-visible {outline-offset:-2px}
+@media (max-width:1000px) {
+  .research-sections {grid-template-columns:minmax(0,1fr)}
+  .research-directory-jump {
+    display:inline-block;border:0;background:none;color:var(--reader-accent);font:inherit;
+    font-size:14px;min-height:34px;padding:3px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer
+  }
+}
+@media (max-width:820px) {
+  .research-reader:not(.office) .bar {gap:9px}
+  .research-reader:not(.office) #menuBtn {margin-left:auto}
+  .research-reader:not(.office) main {padding-top:13px}
+  .research-reader:not(.office) #nav {transition:none}
+  .research-reader:not(.office) #nav:not(.open) {visibility:hidden}
+  .research-reader:not(.office) #nav #list a,.research-reader:not(.office) #nav #list .cat {min-height:38px}
+  .research-page,.research-board {padding:14px 14px 20px}
+  .research-page h2.title {font-size:1.65rem}
+  .research-section-title,.research-trend .trendhead h2 {font-size:1.125rem}
+  .research-tabs {gap:2px 6px;margin-bottom:14px}
+  .research-tabs a {gap:4px;font-size:15px}
+  .research-tabs svg {width:14px;height:14px}
+}
+@media (max-width:640px) {
+  .research-summary,.research-trend,.research-directory {padding:12px}
+  .research-sections {margin-top:11px;gap:11px}
+  .research-trend .tmode button {padding-inline:7px}
+  .research-trend-hint {display:block;margin:0 0 5px;font-size:12px;color:var(--reader-muted)}
+  .research-trend table.years :is(td,th):first-child {
+    position:sticky;left:0;background:var(--reader-paper);border-right:1px solid var(--reader-line)
+  }
+  .research-trend table.years thead th:first-child {background:var(--reader-selected)}
+  .research-catalogue-grid {display:block}
+  .research-chapters {grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+  .research-chapters button {font-size:13px;border:1px solid var(--reader-line)}
+  .research-board ul {column-gap:15px}
+}
+/* end-research */
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNYNTFESS9"></script>
@@ -435,6 +578,180 @@ const ABOUT = D.kind==='about';   // 關於 page after the subjects (user 2026-1
 const LEGAL = D.kind==='legal';   // 隱私聲明／版權聲明／免責聲明 pages (user 2026-12-13 22:28)
 const LAW = D.kind==='law';       // 行政法: coming-soon page, later a link to the separate site (user 2026-12-13 22:28)
 const EMPTY = !HOME && !ABOUT && !LEGAL && !LAW && !D.items.length;
+/* research-only */
+const RESEARCH_READER = D.cur === 'research';
+let researchCategory = D.cats?.[0];
+const RESEARCH_DRAW = 10;
+const RESEARCH_STACKED = matchMedia('(max-width:1000px)');
+if (RESEARCH_READER) {
+  document.body.classList.add('research-reader');
+  document.querySelector('.bar').append($('menuBtn'));
+  $('menuBtn').textContent = '考點與年份';
+  $('menuBtn').setAttribute('aria-label','考點與年份');
+  $('menuBtn').setAttribute('aria-controls','nav');
+  $('menuBtn').setAttribute('aria-expanded','false');
+  RESEARCH_STACKED.addEventListener('change',orderResearchSections);
+}
+function setResearchMenu(open, restoreFocus=false){
+  nav.classList.toggle('open',open);
+  $('menuBtn').setAttribute('aria-expanded',String(open));
+  if (restoreFocus) $('menuBtn').focus({preventScroll:true});
+}
+function researchItems({kind,key}){
+  return D.items.filter(it => kind === 'item' ? it.name === key : it.cat === key);
+}
+function researchPool(scope){
+  return quizPool('all',researchItems(scope),keep);
+}
+function researchPracticeButton(kind,key,text,cls='research-cta'){
+  return `<button class="${cls}" data-research-scope="${kind}" data-research-key="${esc(key)}">${text}</button>`;
+}
+function orderResearchSections(){
+  const sections = content.querySelector('.research-sections');
+  if (sections && sections.firstElementChild.classList.contains('research-trend') !== RESEARCH_STACKED.matches) {
+    sections.prepend(sections.lastElementChild);
+  }
+}
+function researchOverview(){
+  const Q = D.allq.filter(a=>keep({y:a[1],t:a[2]})), E = Q.filter(a=>a[3]).length;
+  const items = researchItems({kind:'cat',key:researchCategory});
+  const visible = items.filter(it => count(it) || (!S.f.size && !S.y.size && it.note));
+  const practiceCount = Math.min(RESEARCH_DRAW,researchPool({kind:'cat',key:researchCategory}).length);
+  const title = items[0]?.label || researchCategory;
+  const trend = hotTable({heading:'近五年考情趨勢',compact:true});
+  content.innerHTML = `<div class="research-catalogue">
+    <section class="research-summary" aria-labelledby="researchIntro">
+      <div class="research-catalogue-top"><h2 class="research-section-title" id="researchIntro">科目簡介</h2>${quizBtn(quizPool().length)}</div>
+      ${D.intro ? `<p class="research-intro">${esc(D.intro)}</p>` : ''}
+      <div class="research-overview-controls">
+        <p class="meta">${fmt(E)} 題申論題、${fmt(Q.length-E)} 題選擇題${filtLabel()}</p>
+        <div class="research-source" role="group" aria-label="題目來源"><span class="meta">題目來源</span>${srcBar()}</div>
+        <button type="button" class="research-directory-jump" data-research-jump>前往概念目錄 ↓</button>
+      </div>
+    </section>
+    <div class="research-sections">
+      <section class="research-directory" aria-labelledby="researchDirectory">
+        <h2 class="research-section-title" id="researchDirectory" tabindex="-1">概念目錄</h2>
+        <div class="research-catalogue-grid"><div class="research-chapters" role="group" aria-label="研究流程分類">
+          ${D.cats.map(cat => `<button data-research-chapter="${esc(cat)}" aria-pressed="${cat===researchCategory}">${nm(cat)}</button>`).join('')}
+        </div><section class="research-board">
+          <div class="research-chapter-head"><h3>${nm(title)}</h3>${practiceCount
+            ? researchPracticeButton('cat',researchCategory,'練習此類') : ''}</div>
+          ${practiceCount ? `<p class="meta">從此類隨機抽 ${practiceCount} 題，作答後顯示解答。</p>` : ''}
+          ${visible.length ? `<ul>${visible.map(it => `<li><a href="${hashOf({name:it.name,tab:'',p:1})}">${nm(it.name)}</a></li>`).join('')}</ul>`
+            : '<p class="meta">目前篩選沒有符合的考題。</p>'}
+        </section></div>
+      </section>
+      <section class="research-trend" aria-label="近五年考情趨勢">
+        ${trend || '<h2 class="research-section-title">近五年考情趨勢</h2><p class="meta">目前篩選沒有近五年的考題。</p>'}
+      </section>
+    </div>
+  </div>`;
+  orderResearchSections();
+  document.title = D.name + '｜' + D.title;
+}
+function researchTabIcon(name){
+  const paths = {
+    book: 'M8 4H5a2 2 0 0 0-2 2v12h5c2 0 4 1 4 2 0-1 2-2 4-2h5V6a2 2 0 0 0-2-2h-3c-2 0-4 1-4 3 0-2-2-3-4-3zm4 3v13',
+    paper: 'M7 3h7l4 4v14H6V3h1zm7 0v5h4M9 12h6m-6 4h6',
+    shuffle: 'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.5 0 2.7-1.1 4-3m4-6c1.3-1.9 2.5-3 4-3h3m-3-3 3 3-3 3',
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+}
+function researchReader(it){
+  researchCategory = it.cat;
+  const E = it.essays.filter(keep), M = it.mcs.filter(keep);
+  const questionTab = M.length || !E.length ? 'mc' : 'e';
+  const canPractice = quizPool('all',[it]).length > 0;
+  const requestedTab = S.tab === 'note' && !it.note || S.tab === 'practice' && !canPractice ? '' : S.tab;
+  const tab = requestedTab || (it.note ? 'note' : questionTab);
+  const link = t => hashOf({name:it.name,tab:t,p:1});
+  const section = (text,t,current,icon) => `<a href="${link(t)}"${current ? ' aria-current="page"' : ''}>${icon ? researchTabIcon(icon) : ''}${text}</a>`;
+  let view;
+  if (tab === 'note') {
+    view = `<article class="note" aria-label="概念說明">${it.note}</article>
+      <div class="research-next"><a class="research-cta" href="${link(questionTab)}">歷屆考題 →</a></div>`;
+  } else if (tab === 'practice'){
+    const n = Math.min(RESEARCH_DRAW,researchPool({kind:'item',key:it.name}).length);
+    qzLoad();
+    const resume = QZ?.stage === 'run' && QZ.scope?.kind === 'item' && QZ.scope.key === it.name;
+    view = `${srcBar()}<h3>練習「${nm(it.name)}」</h3>${resume
+      ? '<p>接續上次的題目與作答進度。</p><button class="research-cta" data-research-resume>繼續練習</button>'
+      : n ? `<p>依目前的年份與來源，從本概念隨機抽 ${n} 題。作答後立即顯示解答，沒有時間限制。</p>
+        ${researchPracticeButton('item',it.name,'開始隨機練習')}`
+      : '<p>目前篩選沒有可練習的選擇題，可調整年份或來源。</p>'}`;
+  } else {
+    const pages = Math.max(1,Math.ceil(M.length/PER_PAGE)), page = Math.min(S.p,pages), start = (page-1)*PER_PAGE;
+    const questions = tab === 'e' ? E.map((x,i)=>q(x,i+1,false)).join('')
+      : M.slice(start,start+PER_PAGE).map((x,i)=>q(x,start+i+1,true)).join('') + pager(page,pages,M.length);
+    view = `${srcBar()}<div class="research-types" aria-label="題型">
+      ${section('選擇題 '+fmt(M.length),'mc',tab==='mc')}${section('申論題 '+fmt(E.length),'e',tab==='e')}</div>
+      ${questions || '<p class="meta">目前篩選沒有這個題型的考題。</p>'}`;
+  }
+  content.innerHTML = `<section class="research-page" aria-labelledby="researchTitle">
+    <a class="research-back" href="${pageLink(D.cur,'')}">‹ 研究方法目錄</a>
+    <h2 class="title" id="researchTitle">${nm(it.name)}${filtLabel()}</h2>
+    ${it.aliases.length ? '<div class="aliases">' + it.aliases.map(a=>`<span>${nm(a)}</span>`).join('') + '</div>' : ''}
+    ${also(it)}
+    <div class="research-tabs" role="group" aria-label="概念內容">
+      ${it.note ? section('概念說明','note',tab==='note','book') : ''}
+      ${section('歷屆考題',questionTab,tab==='mc'||tab==='e','paper')}
+      ${canPractice ? section('隨機練習','practice',tab==='practice','shuffle') : ''}
+    </div>${view}
+  </section>`;
+  main.scrollTop = 0;
+  document.title = sp(it.name) + '｜' + D.name;
+}
+function startResearchPractice(scope){
+  const list = shuffle(researchPool(scope)).slice(0,RESEARCH_DRAW).map(x=>x.src);
+  if (!list.length) return;
+  const f = [...S.f], y = [...S.y];
+  QZ = {sid:D.cur,mode:'quick',stage:'run',scope:{...scope,f,y},names:[scope.key],list,ans:{},flag:{},i:0};
+  qzSave();
+  if (S.qz) quiz(); else go({name:'',tab:'',p:1,qz:1});
+}
+function returnFromResearchPractice(){
+  const {kind,key} = QZ.scope;
+  qzClear();
+  go({name:kind==='item' ? key : '',tab:kind==='item' ? 'practice' : '',p:1,qz:0});
+}
+function researchPracticeClick(e){
+  if (e.target.closest('[data-research-jump]')) {
+    const directory = $('researchDirectory');
+    directory.scrollIntoView({block:'start'});
+    directory.focus({preventScroll:true});
+    return true;
+  }
+  const chapter = e.target.closest('[data-research-chapter]');
+  if (chapter) {
+    researchCategory = chapter.dataset.researchChapter;
+    researchOverview();
+    content.querySelector('[data-research-chapter][aria-pressed=true]')?.focus({preventScroll:true});
+    return true;
+  }
+  const practice = e.target.closest('[data-research-scope]');
+  if (practice) {
+    qzLoad();
+    if (QZ?.stage === 'run' && !confirm('開始新的練習會取代上次未完成的作答。要繼續嗎？')) return true;
+    startResearchPractice({kind:practice.dataset.researchScope,key:practice.dataset.researchKey});
+    return true;
+  }
+  if (e.target.closest('[data-research-resume]') && QZ?.scope) {
+    go({name:'',tab:'',p:1,f:new Set(QZ.scope.f),y:new Set(QZ.scope.y),qz:1});
+    return true;
+  }
+  if (QZ?.scope && e.target.closest('[data-qagain]')) {
+    startResearchPractice(QZ.scope);
+    return true;
+  }
+  if (QZ?.scope && e.target.closest('[data-qmodes]')) {
+    returnFromResearchPractice();
+    return true;
+  }
+  return false;
+}
+/* end-research */
+
 const openCats = new Set();
 let S = {name:'', f:new Set(), y:new Set(), tab:'', p:1};
 
@@ -445,7 +762,7 @@ function readHash(){
   S = {name: HOME || ABOUT ? '' : (i<0 ? h : h.slice(0,i)),
        f: new Set([...set('f', x=>x in SRCNAME && !HIDE.has(x))].slice(0,1)),   // 題目來源 is single choice (user 2026-12-02 22:38)
        y: new Set([...set('y', x=>/^\d+$/.test(x))].map(Number)),
-       tab: ['mc','e','note'].includes(qs.get('tab')) ? qs.get('tab') : '',
+       tab: ['mc','e','note'].includes(qs.get('tab')) || (D.cur==='research' && qs.get('tab')==='practice') ? qs.get('tab') : '',
        p: Math.max(1, parseInt(qs.get('p'))||1), qz: qs.get('qz')==='1'};
   if (D.redirects && Object.hasOwn(D.redirects,S.name)) S.name=D.redirects[S.name];
 }
@@ -668,7 +985,7 @@ function pager(page, pages, total){
 // (all years while there are fewer than 5), under the side filters (user 2026-12-02 22:38). 合計 = the years shown.
 // 社福政策 = policy + law, so it lists 主題/概念 and 法規 separately (half each).
 let TMODE = 'n';   // 近5年考試趨勢: 'n' 題數 or 'p' 百分比 of the year's questions in this subject (user 2026-12-13 22:28)
-function hotTable(){
+function hotTable({heading='近5年考試趨勢',compact=false}={}){
   const recent = [...D.years].sort((a,b)=>b-a).slice(0, 5);
   const years = S.y.size ? recent.filter(y=>S.y.has(y)) : recent;
   const rowsOf = (secs, n) => D.items.filter(it=>secs.includes(it.sec) && it.cat!=='未分類' && !it.noRank).map(it=>{   // 未分類 is not a 考點
@@ -682,7 +999,10 @@ function hotTable(){
   const yTot = years.map(y => D.allq.filter(a => a[1] === y && keep({y: a[1], t: a[2]})).length), allTot = yTot.reduce((a, b) => a + b, 0);
   const pct = (n, d) => d ? (Math.round(n / d * 1000) / 10).toFixed(1) + '%' : '–';
   const cell = (n, k) => TMODE === 'p' ? pct(n, yTot[k]) : fmt(n), totCell = n => TMODE === 'p' ? pct(n, allTot) : fmt(n);
-  let h = `<div class="trendhead"><h2>近5年考試趨勢</h2><div class="tmode"><button data-tmode="n" class="${TMODE === 'n' ? 'on' : ''}">題數</button><button data-tmode="p" class="${TMODE === 'p' ? 'on' : ''}">百分比</button></div></div><div class="tscroll"><table class="years" style="min-width:${8.5 + 4.8 * (years.length + 1)}em"><colgroup><col>${years.map(() => '<col class="yc">').join('')}<col class="yc"></colgroup><thead><tr><th>熱門考點</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+  const tableWidth = 8.5 + (compact ? 3.65 : 4.8) * (years.length + 1);
+  const scrollHint = compact && years.length > 3 ? '<p class="research-trend-hint">左右滑動可查看其他年份</p>' : '';
+  const scrollLabel = compact ? ` tabindex="0" role="region" aria-label="${heading}資料表"` : '';
+  let h = `<div class="trendhead"><h2>${heading}</h2><div class="tmode"><button data-tmode="n" class="${TMODE === 'n' ? 'on' : ''}" aria-pressed="${TMODE === 'n'}">題數</button><button data-tmode="p" class="${TMODE === 'p' ? 'on' : ''}" aria-pressed="${TMODE === 'p'}">百分比</button></div></div>${scrollHint}<div class="tscroll"${scrollLabel}><table class="years" style="min-width:${tableWidth}em"><colgroup><col>${years.map(() => '<col class="yc">').join('')}<col class="yc"></colgroup><thead><tr><th>熱門考點</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
   for (const [label, rows] of groups){
     if (!rows.length) continue;
     if (label) h += `<tr class="grp"><td colspan="${years.length+2}">${label}</td></tr>`;
@@ -696,9 +1016,9 @@ function hotTable(){
 const QN = 40, QMIN = 50;
 let QZ = null, QT = 0;   // QZ: {sid, stage:'run'|'done', list:[src], ans:{i:key}, flag:{i:1}, i, end, sub, auto}
 const answered = x => (D.ans||{})[x.src];
-function quizPool(src){   // src: 'all' | 'sw' | 'adm' (題目來源 on the mode page, user 2026-12-13 22:28)
+function quizPool(src, items=D.items, include=()=>true){   // src: 'all' | 'sw' | 'adm' (題目來源 on the mode page, user 2026-12-13 22:28)
   const seen = new Set();
-  return D.items.flatMap(x => x.mcs).filter(x => answered(x) && (!src || src === 'all' || x.t === src) && !seen.has(x.src) && seen.add(x.src));
+  return items.flatMap(x => x.mcs).filter(x => include(x) && answered(x) && (!src || src === 'all' || x.t === src) && !seen.has(x.src) && seen.add(x.src));
 }
 const QSRC = [['all', '不限'], ['sw', '社工師'], ['adm', '社會行政']];
 let QSE = 'all', QSQ = 'all', QNQ = 15;   // 模擬考試 source, 牛刀小試 source, 牛刀小試 question count (15 or 20)
@@ -756,7 +1076,7 @@ function quizBtn(k){
   if (!k) return '';
   qzLoad();
   const going = QZ && QZ.sid === D.cur && QZ.stage === 'run';
-  return `<div class="qzrow"><button class="qzbtn" data-qz="1">隨機出題</button><span class="hotlogo" title="熱門"><svg class="flame" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.2 1.8-4.2C9.6 9.4 10.6 7.4 12 2Zm0 19a3 3 0 0 1-3-3c0-1.8 1.4-2.8 2.2-3.8.5.9.8 1.6.8 2.4 0 .4.3.7.7.7s.6-.2.8-.5c.5 0 1.5 1 1.5 1.6a3 3 0 0 1-2.9 2.6Z"/></svg>HOT</span>${going ? '<button class="qzbtn ghost" data-qresume="1">繼續上次測驗</button>' : ''}</div>`;
+  return `<div class="qzrow"><button class="qzbtn" data-qz="1">${D.cur === 'research' ? '測驗與練習' : '隨機出題'}</button><span class="hotlogo" title="熱門"><svg class="flame" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.2 1.8-4.2C9.6 9.4 10.6 7.4 12 2Zm0 19a3 3 0 0 1-3-3c0-1.8 1.4-2.8 2.2-3.8.5.9.8 1.6.8 2.4 0 .4.3.7.7.7s.6-.2.8-.5c.5 0 1.5 1 1.5 1.6a3 3 0 0 1-2.9 2.6Z"/></svg>HOT</span>${going ? '<button class="qzbtn ghost" data-qresume="1">繼續上次測驗</button>' : ''}</div>`;
 }
 function qx(x, i, pick, flag){   // one question card in the exam: options are selectable, nothing is marked until submit
   return `<div class="q qx">${x.src ? `<span class="src ${x.t}">${esc(x.src)}</span>` : ''}<button class="flagbtn${flag ? ' on' : ''}" data-qflag="1" title="標記" aria-label="標記"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>`
@@ -789,7 +1109,7 @@ function quiz(){
   clearInterval(QT); qzLoad();
   const pool = quizPool(), byS = new Map(pool.map(x => [x.src, x]));
   if (QZ && (QZ.sid !== D.cur || !QZ.list || QZ.list.some(s => !byS.has(s)))) qzClear();   // stale or from another build
-  const ttl = QZ && QZ.mode === 'quick' ? '牛刀小試' : '隨機測驗';
+  const ttl = QZ?.scope ? '隨機練習' : QZ?.mode === 'quick' ? '牛刀小試' : D.cur==='research' && !QZ ? '測驗與練習' : '隨機測驗';
   let h = `<div class="title">${ttl}</div><div class="meta">${esc(D.name)}</div>`;
   document.title = ttl + '｜' + D.name;
   if (!pool.length){ content.innerHTML = h + '<p class="none">（本科目沒有可出題的測驗題）</p>'; main.scrollTop = 0; return; }
@@ -806,9 +1126,15 @@ function quiz(){
   const N = QZ.list.length;
   if (QZ.mode === 'quick' && QZ.stage === 'run'){   // 牛刀小試: answer shows at once and is locked, no clock
     const i = QZ.i, x = byS.get(QZ.list[i]);
-    h = `<div class="title">牛刀小試</div><div class="meta">${esc(D.name)}・${QZ.names.map(esc).join('、')}</div>`
+    h = `<div class="title">${ttl}</div><div class="meta">${esc(D.name)}・${QZ.names.map(esc).join('、')}</div>`
       + `<div class="qzhead"><span>第 ${i + 1} / ${N} 題</span><span id="qzright">答對 ${qzRight()} 題</span></div>`
       + q(x, i + 1, true, true) + `<div class="qzbar"><button class="qzbtn" data-qnext="1">${i + 1 < N ? '下一題 ›' : '看結果'}</button></div>`;
+    /* research-only */
+    if (QZ.scope) {
+      const href = hashOf({name:QZ.scope.kind==='item' ? QZ.scope.key : '',tab:'practice',p:1});
+      h = `<a class="research-back" href="${href}">‹ ${QZ.scope.kind === 'item' ? '回到概念' : '回到研究方法目錄'}</a>` + h;
+    }
+    /* end-research */
     content.innerHTML = h; main.scrollTop = 0;
     const pk = QZ.ans[i]; if (pk){ const qd = content.querySelector('.q'); mark(qd, [...qd.querySelectorAll('.opts li')].find(li => li.dataset.k === pk)); }
     return;
@@ -872,7 +1198,18 @@ function show(){
   if (EMPTY){ content.innerHTML = `<div class="title">${esc(D.name)}</div><div class="notice">${building()}</div>`; document.title = D.name + '｜' + D.title; return; }
   renderList();
   const n = D.items.find(x => x.name===S.name);
+  /* research-only */
+  if (RESEARCH_READER) document.body.classList.toggle('research-overview',!n);
+  /* end-research */
   if (S.qz && !S.name){ quiz(); return; }
+  /* research-only */
+  if (RESEARCH_READER) {
+    if (!document.body.classList.contains('office')) {
+      if (n) researchReader(n); else researchOverview();
+      return;
+    }
+  }
+  /* end-research */
   if (!n){ subjectHome(); return; }
   const E = n.essays.filter(keep), M = n.mcs.filter(keep);
   const tab = (S.tab==='note' && !n.note ? '' : S.tab) || (M.length || !E.length ? 'mc' : 'e');   // 測驗題 first and default (user 2026-12-05 02:56)
@@ -944,6 +1281,9 @@ document.addEventListener('click', e => {
     if (e.target.closest('[data-qyes]')){ qzSubmit(false); return; }
     if (e.target.closest('[data-qno]')){ $('qzconfirm').hidden = true; return; }
   }
+  /* research-only */
+  if (RESEARCH_READER && researchPracticeClick(e)) return;
+  /* end-research */
   if (e.target.closest('[data-qstart]')){ startExam(); return; }
   if (e.target.closest('[data-qquick]')){ if (QP.length >= QQ) startQuick(QP); return; }
   const qsb = e.target.closest('[data-qsrc]');
@@ -968,17 +1308,35 @@ document.addEventListener('click', e => {
     return;
   }
   const tm = e.target.closest('[data-tmode]');
+  /* research-only */
+  if (tm && RESEARCH_READER && !document.body.classList.contains('office')) {
+    TMODE = tm.dataset.tmode; researchOverview();
+    content.querySelector('.tmode [aria-pressed=true]')?.focus({preventScroll:true});
+    return;
+  }
+  /* end-research */
   if (tm){ TMODE = tm.dataset.tmode; subjectHome(); return; }
   const mt = e.target.closest('.mtabs button');
   if (mt){ policyTab = mt.dataset.mt; home(); return; }
   const c = e.target.closest('#list .cat');
   if (c){ const k=c.dataset.cat; openCats.has(k)?openCats.delete(k):openCats.add(k); c.classList.toggle('open'); return; }
+  /* research-only */
+  if (RESEARCH_READER && nav.classList.contains('open')) {
+    if (e.target.closest('#list a')) setResearchMenu(false,matchMedia('(max-width:820px)').matches);
+    else if (!e.target.closest('#nav, #menuBtn')) setResearchMenu(false);
+  }
+  /* end-research */
   if (e.target.closest('#list a')) nav.classList.remove('open');
   const t = e.target.closest('.tabs:not(.ttabs) button');   // .ttabs = 社會趨勢 slides (own onclick)
   if (t){ go({tab:t.dataset.tab, p:1}); return; }   // fixed 2026-12-04: this line had been swallowed by the comment above
   const p = e.target.closest('.pager button'); if (p && !p.disabled) go({tab:'mc', p:+p.dataset.p});
 });
-$('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+$('menuBtn').addEventListener('click', () => {
+  /* research-only */
+  if (RESEARCH_READER) { setResearchMenu(!nav.classList.contains('open')); return; }
+  /* end-research */
+  nav.classList.toggle('open');
+});
 window.addEventListener('hashchange', show);
 window.addEventListener('popstate', show);
 // 扮公模式 (user 2026-12-14 00:51): spreadsheet look on desktop; button top right, Esc toggles; remembered per browser.
@@ -1026,10 +1384,23 @@ new MutationObserver(xlSync).observe(content, {childList:true, subtree:true});
 new ResizeObserver(xlSync).observe(main);
 XL_WIDE.addEventListener('change', xlApply);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', xlApply);   // keep the bar colour in step with light/dark
-$('xlBtn').addEventListener('click', () => xlSet(!XL_ON));
+$('xlBtn').addEventListener('click', () => {
+  xlSet(!XL_ON);
+  /* research-only */
+  if (RESEARCH_READER) show();
+  /* end-research */
+});
 document.addEventListener('keydown', e => {   // boss key; not while typing (Esc there closes the concept suggestions)
+  /* research-only */
+  if (e.key === 'Escape' && RESEARCH_READER && nav.classList.contains('open')) {
+    setResearchMenu(false,true); return;
+  }
+  /* end-research */
   if (e.key !== 'Escape' || !XL_WIDE.matches || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]'))) return;
   xlSet(!XL_ON);
+  /* research-only */
+  if (RESEARCH_READER) show();
+  /* end-research */
 });
 xlApply();
 show();

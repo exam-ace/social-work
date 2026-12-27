@@ -324,6 +324,39 @@ def practice_menu(items):
     return result, redirects
 
 NOTE_PAGES = {'research': '研究方法'}   # 筆記 sub-tab: study notes in <SW>/notes/<folder>/, one per concept (user 2026-12-13 21:04)
+REFERENCE_HEADINGS = {
+    '參考文獻', '參考資料', '參考書目', '引用文獻', '引用資料', '引用來源',
+    '延伸閱讀', 'references', 'bibliography', 'further reading', 'works cited',
+}
+NOTE_HEADING = re.compile(r'^ {0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
+
+
+def public_note_body(body):
+    """Omit bibliography sections from public study notes, retaining later sections."""
+    visible = []
+    omit_level = 0
+    fence = ''
+    for line in body.splitlines():
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line)
+        if marker:
+            run, rest = marker.groups()
+            if not fence:
+                fence = run
+            elif run.startswith(fence) and not rest.strip():
+                fence = ''
+        heading = NOTE_HEADING.match(line) if not fence and not marker else None
+        if heading:
+            hashes, title = heading.groups()
+            level = len(hashes)
+            if omit_level and level <= omit_level:
+                omit_level = 0
+            if not omit_level and title.strip().rstrip('：:').casefold() in REFERENCE_HEADINGS:
+                omit_level = level
+        if not omit_level:
+            visible.append(line)
+    return '\n'.join(visible)
+
+
 def load_notes(folder):
     """{concept name: HTML} from <SW>/notes/<folder>/*.md (frontmatter dropped)."""
     import markdown
@@ -332,7 +365,7 @@ def load_notes(folder):
         if not f.endswith('.md'): continue
         body = open(os.path.join(d, f), encoding='utf-8').read()
         if body.startswith('---'): body = body.split('---', 2)[2]
-        body, cards = add_exam_cards(body.strip(), f)
+        body, cards = add_exam_cards(public_note_body(body).strip(), f)
         html = markdown.markdown(body, extensions=['tables', 'fenced_code'])
         for k, c in enumerate(cards): html = html.replace(f'<p>NQCARD{k}</p>', c)
         out[f[:-3]] = html.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
